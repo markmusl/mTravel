@@ -1,0 +1,25 @@
+.hidden {
+  display: none !important;
+}
+
+.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.vertical {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  padding: 0 200px;
+
+  h1 {
+
+  }
+
+  p {
+    width: 450px;
+  }
+}

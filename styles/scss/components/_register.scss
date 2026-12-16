@@ -1,0 +1,45 @@
+@use "../abstracts/variables/sizes" as *;
+@use "../abstracts/mixins/glass" as *;
+
+.registration-section,
+.login-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  .section-data {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .registration-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  input {
+    border-radius: $radius-pill;
+    width: 300px;
+    padding: 10px 15px;
+    margin-bottom: 5px;
+
+    background-color: rgb(240, 240, 240);
+    border: none;
+  }
+
+  .terms {
+    margin: 10px 10px 25px 10px;
+  }
+
+  #submitButton {
+    margin-top: 50px;
+    width: 500px;
+  }
+}

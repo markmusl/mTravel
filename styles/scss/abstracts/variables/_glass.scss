@@ -1,0 +1,31 @@
+// ─────────────────────────
+// Liquid glass: прозрачность, фон, границы, размытие, тени
+// ─────────────────────────
+$transparency-primary: 0.7;
+$transparency-secondary: 0.5;
+$transparency-terciary: 0.2;
+
+$background-primary: rgba(255, 255, 255, $transparency-primary);
+$background-secondary: rgba(255, 255, 255, $transparency-secondary);
+$background-terciary: rgba(255, 255, 255, $transparency-terciary);
+
+$border-top: 0.75px solid rgb(255, 255, 255, 0.3);
+$border-bottom: 1px solid rgb(255, 255, 255, 0.2);
+
+// blur размывает то, что за стеклом, saturate делает цвета за ним насыщеннее (как в iOS)
+$blur: blur(10px) saturate(200%);
+
+// На белом фоне стекло невидимо — его «рисуют» тени:
+//   1) светлый блик по верхней кромке (inset — внутри элемента)
+//   2) тонкая тёмная обводка (0 0 0 1px — тень без размытия)
+//   3) мягкая тень под стеклом
+$shadow-glass:
+  inset 0 1px 0 rgba(255, 255, 255, 0.8),
+  0 0 0 1px rgba(0, 0, 0, 0.06),
+  0 4px 16px rgba(0, 0, 0, 0.08);
+
+// то же, но тень глубже — для больших поверхностей (навбар)
+$shadow-glass-large:
+  inset 0 1px 0 rgba(255, 255, 255, 0.8),
+  0 0 0 1px rgba(0, 0, 0, 0.08),
+  0 10px 30px rgba(0, 0, 0, 0.12);

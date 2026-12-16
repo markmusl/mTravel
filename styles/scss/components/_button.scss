@@ -1,0 +1,59 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+.input {
+  border: none !important;
+}
+
+label {
+  margin-left: 10px;
+  margin-bottom: 5px;
+}
+
+// ─────────────────────────
+// Кнопки. Два вида, форма и размер у них одинаковые:
+//   .button         — чёрная
+//   .liquid-button  — стеклянная
+// В html пиши ОДИН класс:  <a class="button">  или  <a class="liquid-button">
+// ─────────────────────────
+.button,
+.liquid-button {
+  @include flex-center;
+  flex-direction: row;
+
+  width: auto;
+  font-size: $font-size-s;
+
+  // прозрачная рамка 1px: у стеклянной кнопки по краям есть настоящие рамки,
+  // так чёрная кнопка получается ровно такого же размера
+  border: 1px solid transparent;
+
+  @include pill-button;
+
+  // нажатие (и открытый плейлист)
+  &:active,
+  &.is-active {
+    transform: scale(0.9);
+    opacity: 75%;
+  }
+}
+
+.button {
+  background-color: $color-black;
+  color: $color-white;
+}
+
+.liquid-button {
+  @include liquid-container;
+  color: $color-black; // тёмный текст: на светлом стекле белый не виден
+}
+
+.playlist-button {
+  position: relative;
+  z-index: 9500;
+
+  .button-icon {
+    width: 12px;
+    margin: 1px 0 0 10px;
+  }
+}

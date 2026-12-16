@@ -1,0 +1,46 @@
+<section class="full">
+  <center>
+    <form id="registerForm">
+      <div class="login-section">
+        <div class="login-step-1">
+          <h1>bem-vindo.</h1>
+          <h4>digita o teu endereço mail.</h4>
+
+          <input
+            type="email"
+            id="emailVerification"
+            placeholder="mark@icloud.com"
+          />
+        </div>
+
+        <div class="login-step-2 hidden">
+          <h1>welcome, <span id="welcomeName"></span>!</h1>
+          <h4>coloca o teu password.</h4>
+          <input type="password" id="loginPassword" placeholder="password" />
+        </div>
+      </div>
+
+      <div class="registration-section hidden">
+        <h1>create an account.</h1>
+
+        <div class="section-data">
+          <input type="text" id="regName" placeholder="your name" />
+          <input type="email" id="regEmail" placeholder="email" />
+
+          <input type="password" id="regPassword" placeholder="password" />
+
+          <input
+            type="password"
+            id="regPasswordConfirmation"
+            placeholder="confirm password"
+          />
+        </div>
+      </div>
+
+      <!-- сообщение пользователю: ошибка или «всё получилось» -->
+      <h4 id="formMessage"></h4>
+
+      <button class="button" id="submitButton" type="submit">submit</button>
+    </form>
+  </center>
+</section>

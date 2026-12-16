@@ -1,0 +1,42 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+.image-container {
+  @include flex-center;
+  flex-direction: column;
+
+  background-image: url(/materials/images/backgrounds/2.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  width: 95%;
+  height: 95%;
+
+  gap: 15px;
+
+  border-radius: $radius-card;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+  // белый текст на фото; у кнопок свой цвет, поэтому «*» не нужен
+  color: $color-white;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    color: inherit;
+  }
+
+  .logo {
+    fill: white;
+  }
+}
+
+.locations-inline {
+  display: flex;
+
+  margin-top: 25px;
+  flex-direction: row;
+  gap: 7px;
+}

@@ -1,0 +1,24 @@
+@use "../abstracts/variables" as *;
+
+// Сюда подставляются страницы. body — flex с align-items: center,
+// поэтому без width: 100% блок сжался бы по содержимому.
+.page {
+  width: 100%;
+}
+
+// Плавная смена страницы. Анимируется и контент, и футер.
+// Состояние по умолчанию (видно) — появление: медленно и мягко.
+.page,
+.footer {
+  transition:
+    opacity $speed-page-in $easing,
+    transform $speed-page-in $easing;
+
+  // router.js вешает этот класс, пока старая страница уходит и новая грузится.
+  // Исчезновение быстрее появления, поэтому у него своё время.
+  &.is-leaving {
+    opacity: 0;
+    transform: translateY(15px);
+    transition-duration: $speed-page-out;
+  }
+}
